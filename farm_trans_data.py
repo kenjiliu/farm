@@ -39,11 +39,8 @@ def get_trans_data(crop_code, market, start_date=today, end_date=today, raw_data
 	https://data.coa.gov.tw/Query/AdvSearch.aspx?id=037
 	資料查詢網址：(json)
 	https://data.coa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx?$top=1000&$skip=0
-<<<<<<< HEAD
-=======
     
     2024/06/14 農委會改制農業部 coa --> moa
->>>>>>> e7eb32e (update)
 
 	參數說明：
 	crop_code, 作物代碼
@@ -53,11 +50,7 @@ def get_trans_data(crop_code, market, start_date=today, end_date=today, raw_data
 	raw_data, raw data is dict contents with keys and values, default ie False, it's list contents
 	"""
 	try:
-<<<<<<< HEAD
-		api_url = 'https://data.coa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx'
-=======
 		api_url = 'https://data.moa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx'
->>>>>>> e7eb32e (update)
 		payload = {'CropCode': crop_code, 'Market': market, 'StartDate': start_date, 'EndDate': end_date} 
 		response = requests.get(api_url, params=payload)
 		# print(response.url)
@@ -118,7 +111,7 @@ def price_list(crop_code, markets):
 	items_list = list()
 	for market in markets:
 		if check_market_rest(market, today):
-			items = '{}	[本日休市]'.format(market)
+			items = '{}	[本日休市 / 尚無資料]'.format(market)
 			items_list.append(items)
 		else:
 			data = get_trans_data(crop_code, market, today)
