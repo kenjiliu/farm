@@ -229,7 +229,7 @@ def main():
 					for rows in items:
 						print(rows, end='	')
 					print()
-				#print('-' * sep_num)
+				print('-' * sep_num)
 	else:
 		print('查無資料！')
 
